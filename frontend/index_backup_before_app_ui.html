@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        DermaAI - Skin Lesion Screening
+    </title>
+
+  <link
+    rel="stylesheet"
+    href="/frontend/style.css?v=30">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         WELCOME / LOGIN SCREEN
+    ====================================================== -->
+
+    <section
+        id="welcomeScreen"
+        class="screen active">
+
+        <div class="welcome-card">
+
+            <div class="logo-circle">
+                ✦
+            </div>
+
+            <h1>
+                DermaAI
+            </h1>
+
+            <p class="subtitle">
+                Skin Lesion Preliminary AI Screening
+            </p>
+
+            <p class="description">
+                Upload or capture a skin-lesion image for
+                preliminary AI-based screening support.
+            </p>
+
+
+            <div class="role-buttons">
+
+
+                <!-- USER -->
+
+                <button
+                    class="role-button"
+                    type="button"
+                    <span class="role-icon">
+                        👤
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            User
+                        </strong>
+
+                        <small>
+                            Analyze a skin lesion
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <!-- DOCTOR -->
+
+                <button
+                    class="role-button"
+                    type="button"
+
+                    <span class="role-icon">
+                        🩺
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Doctor
+                        </strong>
+
+                        <small>
+                            View patient analysis
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+            </div>
+
+
+            <p class="medical-note">
+
+                This application provides preliminary
+                screening support and does not provide
+                a medical diagnosis.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         USER DASHBOARD
+    ====================================================== -->
+
+    <section
+        id="userScreen"
+        class="screen">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+                    DermaAI
+                </h2>
+
+                <span>
+                    User Dashboard
+                </span>
+
+            </div>
+
+
+            <button
+                class="logout-button"
+                type="button"
+                onclick="goHome()">
+
+                Logout
+
+            </button>
+
+        </header>
+
+
+
+        <main class="dashboard">
+
+
+            <!-- HERO -->
+
+            <div class="hero-card">
+
+                <h1>
+                    Preliminary Skin Lesion Analysis
+                </h1>
+
+                <p>
+                    Capture a clear image or select one
+                    from your gallery to begin AI
+                    screening support.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 IMAGE INPUT
+            ================================================== -->
+
+            <div class="upload-card">
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h2>
+                    Analyze an Image
+                </h2>
+
+                <p>
+                    Use your camera or upload an
+                    existing image.
+                </p>
+
+
+
+                <div class="upload-buttons">
+
+
+                    <!-- LIVE CAMERA BUTTON -->
+
+                    <button
+                        id="openCameraButton"
+                        class="action-button"
+                        type="button">
+
+                        📷 Capture Image
+
+                    </button>
+
+
+
+                    <!-- GALLERY BUTTON -->
+
+                    <label
+                        for="galleryInput"
+                        class="action-button">
+
+                        🖼️ Choose from Gallery
+
+                    </label>
+
+
+
+                    <!-- GALLERY INPUT -->
+
+                    <input
+                        id="galleryInput"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 LIVE CAMERA SECTION
+            ====================================================== -->
+
+            <div
+                id="cameraSection"
+                class="camera-card hidden">
+
+
+                <h2>
+                    Live Camera
+                </h2>
+
+
+                <p>
+                    Position the skin lesion clearly
+                    inside the camera frame.
+                </p>
+
+
+
+                <!-- CAMERA PREVIEW -->
+
+                <div class="camera-preview">
+
+                    <video
+                        id="cameraVideo"
+                        autoplay
+                        playsinline>
+                    </video>
+
+                </div>
+
+
+
+                <!-- CANVAS USED TO CAPTURE FRAME -->
+
+                <canvas
+                    id="cameraCanvas"
+                    hidden>
+                </canvas>
+
+
+
+                <!-- CAMERA CONTROLS -->
+
+                <div class="camera-buttons">
+
+
+                    <button
+                        id="captureButton"
+                        class="analyze-button"
+                        type="button">
+
+                        📸 Capture Photo
+
+                    </button>
+
+
+
+                    <button
+                        id="closeCameraButton"
+                        class="logout-button"
+                        type="button">
+
+                        Close Camera
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- CAMERA STATUS -->
+
+                <p
+                    id="cameraStatus"
+                    class="camera-status">
+
+                    Starting camera...
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 SELECTED / CAPTURED IMAGE PREVIEW
+            ====================================================== -->
+
+            <div
+                id="previewSection"
+                class="preview-card hidden">
+
+
+                <h2>
+                    Selected Image
+                </h2>
+
+
+
+                <img
+                    id="previewImage"
+                    alt="Selected skin lesion image">
+
+
+
+                <!-- ANALYZE -->
+
+                <button
+                    id="analyzeButton"
+                    class="analyze-button"
+                    type="button">
+
+                    Analyze Image
+
+                </button>
+
+
+
+                <!-- UPLOAD / ANALYSIS STATUS -->
+
+                <p
+                    id="uploadStatus">
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 VIEW MY REPORTS
+            ====================================================== -->
+
+            <div class="info-card">
+
+                <h3>
+                    Saved Reports
+                </h3>
+
+                <p>
+                    View your previously saved AI screening reports.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="viewReports()">
+
+                    View My Reports
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 CONNECT WITH DOCTOR
+            ====================================================== -->
+
+            <div
+                class="info-card"
+                id="doctorConnectionCard"
+            >
+
+                <h3>
+                    👨‍⚕️ Connect with Doctor
+                </h3>
+
+                <p>
+                    Request a consultation with an available doctor
+                    regarding your screening report.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="connectWithDoctor()">
+                    Connect with Doctor
+                </button>
+
+            </div>
+
+
+
+   <!-- =====================================================
+     IMAGE GUIDELINES
+====================================================== -->
+
+<div class="info-card">
+
+    <h3>
+        Before you continue
+    </h3>
+
+    <ul>
+
+        <li>
+            Use good lighting.
+        </li>
+
+        <li>
+            Keep the lesion clearly visible.
+        </li>
+
+        <li>
+            Avoid excessive blur.
+        </li>
+
+        <li>
+            Keep the lesion inside the frame.
+        </li>
+
+        <li>
+            Avoid taking the image too far
+            from the lesion.
+        </li>
+
+    </ul>
+
+</div>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DOCTOR DASHBOARD
+    ====================================================== -->
+
+    <section
+        id="doctorScreen"
+        class="screen">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+                    DermaAI
+                </h2>
+
+                <span>
+                    Doctor Dashboard
+                </span>
+
+            </div>
+
+
+            <button
+                class="logout-button"
+                type="button"
+                onclick="goHome()">
+
+                Logout
+
+            </button>
+
+        </header>
+
+
+
+        <main class="dashboard">
+
+
+            <div class="hero-card">
+
+                <h1>
+                    Doctor Portal
+                </h1>
+
+                <p>
+                    Review AI-generated preliminary
+                    screening information and
+                    patient reports.
+                </p>
+
+            </div>
+
+
+
+            <div class="doctor-grid">
+
+
+                <!-- PATIENT REPORTS -->
+
+                <div
+                    class="feature-card"
+                    onclick="viewReports()"
+                    style="cursor: pointer;">
+
+                    <span>
+                        📋
+                    </span>
+
+                    <h3>
+                        Patient Reports
+                    </h3>
+
+                    <p>
+                        View screening reports
+                        shared by users.
+                    </p>
+
+                </div>
+<!-- PATIENT REQUESTS -->
+
+<div
+    class="feature-card"
+    onclick="viewDoctorRequests()"
+    style="cursor: pointer;">
+
+    <span>
+        👥
+    </span>
+
+    <h3>
+        Patient Requests
+    </h3>
+
+    <p>
+        View and respond to consultation requests from users.
+    </p>
+
+</div>
+
+ 
+                <!-- AI ANALYSIS -->
+
+             <div class="feature-card" onclick="openAIAnalysis()" style="cursor: pointer;">
+    <span>🔬</span>
+    <h3>AI Analysis</h3>
+    <p>Review risk indication and lesion-category results.</p>
+</div>
+
+              <!-- GRAD-CAM -->
+
+<div
+    class="feature-card"
+    onclick="openGradCAM()"
+    style="cursor: pointer;">
+
+    <span>
+        🧠
+    </span>
+
+    <h3>
+        Grad-CAM
+    </h3>
+
+    <p>
+        Review the AI explainability
+        visualization.
+    </p>
+
+</div>
+
+
+
+                <!-- CONSULTATION -->
+
+               <div
+    class="feature-card"
+    onclick="openConsultation()"
+    style="cursor: pointer;">
+                    <span>
+                        💬
+                    </span>
+
+                    <h3>
+                        Consultation
+                    </h3>
+
+                    <p>
+                        Review patient consultation
+                        requests and provide notes.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULTS SCREEN
+    ====================================================== -->
+
+    <section
+        id="resultsScreen"
+        class="screen">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+                    DermaAI
+                </h2>
+
+                <span>
+                    Analysis Result
+                </span>
+
+            </div>
+
+
+            <button
+                class="logout-button"
+                type="button"
+                onclick="showScreen('userScreen')">
+
+                Back
+
+            </button>
+
+        </header>
+
+
+
+        <main class="results-container">
+
+
+
+            <!-- =================================================
+                 ANALYZED IMAGE
+            ================================================== -->
+
+            <div class="result-card">
+
+                <h2>
+                    Analyzed Image
+                </h2>
+
+
+                <img
+                    id="resultImage"
+                    class="result-image"
+                    alt="Analyzed skin lesion">
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PRELIMINARY RISK ANALYSIS
+            ================================================== -->
+
+            <div class="result-card">
+
+
+                <h2>
+                    Preliminary Risk Indication
+                </h2>
+
+
+
+                <div
+                    id="riskResult"
+                    class="risk-result">
+
+                    --
+
+                </div>
+
+
+
+                <div class="confidence">
+
+                    Confidence:
+
+                    <strong
+                        id="riskConfidence">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+
+
+                <!-- RISK PROBABILITIES -->
+
+                <div
+                    id="riskProbabilities">
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HAM10000 7-CLASS ANALYSIS
+            ================================================== -->
+
+            <div class="result-card">
+
+
+                <h2>
+                    7-Class AI-Indicated Lesion Category
+                </h2>
+            
+
+
+
+                <div
+                    id="lesionResult"
+                    class="lesion-result">
+
+                    --
+
+                </div>
+
+
+
+                <div class="confidence">
+
+                    AI-indicated class probability:
+
+                    <strong
+                        id="lesionConfidence">
+
+                        --
+
+                    </strong>
+
+                </div>
+                <p class="result-explanation">
+                    The category shown below is the AI model's highest-probability
+                    individual lesion category. It is separate from the overall
+                    project-defined risk indication above and should not be treated
+                    as a confirmed diagnosis.
+                </p>
+
+
+
+                <!-- TOP 3 -->
+
+                <h3>
+                    Top 3 AI-Indicated Categories
+                </h3>
+
+
+                <div
+                    id="topThree">
+
+                </div>
+
+
+
+                <!-- ALL CLASSES -->
+
+                <h3>
+                    All Class Probabilities
+                </h3>
+
+
+                <div
+                    id="allProbabilities">
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 GRAD-CAM
+            ================================================== -->
+
+            <div class="result-card">
+
+
+                <h2>
+                    AI Explanation — Grad-CAM
+                </h2>
+
+
+                <p>
+                    The visualization highlights image
+                    regions that influenced the AI model's
+                    predicted lesion category.
+                </p>
+
+
+
+                <div class="gradcam-images">
+
+
+                    <!-- HEATMAP -->
+
+                    <div>
+
+                        <h3>
+                            Heatmap
+                        </h3>
+
+
+                        <img
+                            id="heatmapImage"
+                            alt="Grad-CAM heatmap">
+
+                    </div>
+
+
+
+                    <!-- OVERLAY -->
+
+                    <div>
+
+                        <h3>
+                            Overlay
+                        </h3>
+
+
+                        <img
+                            id="overlayImage"
+                            alt="Grad-CAM overlay">
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECOMMENDATION
+            ================================================== -->
+
+            <div
+                class="result-card recommendation-card">
+
+
+                <h2>
+                    Next Step
+                </h2>
+
+
+                <p
+                    id="recommendation">
+
+                    --
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DISCLAIMER
+            ================================================== -->
+
+            <div class="disclaimer">
+
+
+                <h3>
+                    Important Disclaimer
+                </h3>
+
+
+                <p
+                    id="disclaimer">
+
+                    This AI-generated result is intended
+                    for preliminary screening support only.
+                    It is NOT a medical diagnosis and should
+                    not replace evaluation by a qualified
+                    healthcare professional.
+
+                </p>
+
+
+            </div>
+            <!-- =================================================
+                CONNECT WITH DOCTOR
+            ================================================== -->
+
+            <div class="info-card">
+
+                <h3>
+                    👨‍⚕️ Connect with Doctor
+                </h3>
+
+                <p>
+                    Request a consultation with an available doctor
+                    regarding your screening report.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="openDoctorConnection()">
+
+                    Connect with Doctor
+
+                </button>
+
+            </div>
+            
+
+
+
+            <!-- =================================================
+                 SAVE REPORT
+            ================================================= -->
+
+            <button
+                type="button"
+                onclick="saveCurrentReport()">
+
+                Save Report
+
+            </button>
+
+
+
+            <!-- =================================================
+                 NEW ANALYSIS
+            ================================================= -->
+
+            <button
+                class="new-analysis-button"
+                type="button"
+                onclick="showScreen('userScreen')">
+
+                Analyze Another Image
+
+            </button>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SAVED REPORTS SCREEN
+    ====================================================== -->
+
+    <section
+        id="reportsScreen"
+        class="screen">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+                    DermaAI
+                </h2>
+
+                <span>
+                    Saved Reports
+                </span>
+
+            </div>
+
+
+            <button
+                class="logout-button"
+                type="button"
+                onclick="showDashboardFromReports()">
+
+                Back
+
+            </button>
+
+        </header>
+
+
+
+        <main class="results-container">
+
+
+            <div class="hero-card">
+
+                <h1>
+                    Saved Reports
+                </h1>
+
+                <p id="reportsSubtitle">
+                    Your saved preliminary AI screening reports.
+                </p>
+
+            </div>
+
+
+            <!-- REPORT STATUS -->
+
+            <div
+                id="reportsStatus"
+                class="info-card">
+
+                Loading reports...
+
+            </div>
+            <div class="reports-toolbar">
+
+                <input
+                    type="text"
+                    id="reportSearchInput"
+                    placeholder="Search reports..."
+                >
+
+                <select id="reportFilterSelect">
+                    <option value="all">All reports</option>
+                    <option value="higher">Higher-risk / concerning</option>
+                    <option value="lower">Lower-risk / less concerning</option>
+                    <option value="borderline">Borderline</option>
+                </select>
+
+            </div>
+
+
+            <!-- REPORT LIST -->
+
+            <div
+                id="reportsList">
+
+            </div>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CONNECT WITH DOCTOR SCREEN
+    ====================================================== -->
+
+    <section
+        id="doctorConnectionScreen"
+        class="screen">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+                    DermaAI
+                </h2>
+
+                <span>
+                    Connect with Doctor
+                </span>
+
+            </div>
+
+
+            <button
+                class="logout-button"
+                type="button"
+                onclick="showScreen('userScreen')">
+
+                Back
+
+            </button>
+
+        </header>
+
+
+
+        <main class="results-container">
+
+
+            <!-- HERO -->
+
+            <div class="hero-card">
+
+                <h1>
+                    Connect with a Doctor
+                </h1>
+
+                <p>
+                    Send a consultation request regarding
+                    your preliminary screening report.
+                </p>
+
+            </div>
+
+
+
+            <!-- AVAILABLE DOCTORS -->
+
+            <div class="result-card">
+
+                <h2>
+                    Available Doctors
+                </h2>
+
+                <p>
+                    Select a doctor to send your consultation request.
+                </p>
+
+
+                <div
+                    id="doctorsList">
+
+                    Loading doctors...
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SELECT REPORT -->
+
+            <div class="result-card">
+
+                <h2>
+                    Select Screening Report
+                </h2>
+
+                <p>
+                    You can optionally attach one of your saved reports.
+                </p>
+
+
+                <select
+                    id="doctorReportSelect">
+
+                    <option value="">
+                        No report selected
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div class="result-card">
+
+                <h2>
+                    Message to Doctor
+                </h2>
+
+                <p>
+                    Add any information you would like the doctor to know.
+                </p>
+
+
+                <textarea
+                    id="doctorRequestMessage"
+                    rows="5"
+                    placeholder="Write your message here..."></textarea>
+
+            </div>
+
+
+
+            <!-- SEND REQUEST -->
+
+            <div class="result-card">
+
+                <button
+                    id="sendDoctorRequestButton"
+                    class="analyze-button"
+                    type="button"
+                    onclick="sendDoctorRequest()">
+
+                    📩 Send Consultation Request
+
+                </button>
+
+
+                <p
+                    id="doctorRequestStatus">
+
+                </p>
+
+            </div>
+
+
+
+            <!-- MY REQUESTS -->
+
+            <div class="result-card">
+
+                <h2>
+                    My Consultation Requests
+                </h2>
+
+
+                <div
+                    id="myDoctorRequests">
+
+                    Loading requests...
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </section>
+<!-- =====================================================
+     DOCTOR — PATIENT REQUESTS
+====================================================== -->
+
+<section
+    id="doctorRequestsScreen"
+    class="screen">
+
+    <header class="topbar">
+
+        <div>
+            <h2>DermaAI</h2>
+            <span>Patient Requests</span>
+        </div>
+
+        <button
+            class="logout-button"
+            type="button"
+            onclick="showScreen('doctorScreen')">
+
+            Back
+
+        </button>
+
+    </header>
+
+
+    <main class="results-container">
+
+        <div class="hero-card">
+
+            <h1>
+                Patient Requests
+            </h1>
+
+            <p>
+                View and respond to consultation
+                requests from patients.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <p id="doctorRequestsStatus">
+                Loading patient requests...
+            </p>
+
+        </div>
+
+
+        <div id="doctorRequestsList">
+
+        </div>
+
+    </main>
+
+</section>
+
+    <!-- =====================================================
+         JAVASCRIPT
+
+         IMPORTANT:
+         v=6 forces the browser to load the newest app.js.
+    ====================================================== -->
+
+    <script>
+    window.addEventListener("DOMContentLoaded", function () {
+        console.log("DermaAI page loaded");
+
+        document.querySelectorAll(".role-button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const role = this.querySelector("strong").textContent
+                    .trim()
+                    .toLowerCase();
+
+                console.log("Role button clicked:", role);
+
+                if (typeof window.selectRole === "function") {
+                    window.selectRole(role);
+                } else {
+                    alert("app.js is not loaded correctly.");
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+window.addEventListener("error", function (event) {
+    alert(
+        "DermaAI JavaScript Error:\n\n" +
+        event.message +
+        "\n\nLine: " +
+        event.lineno
+    );
+});
+</script>
+
+<script src="/frontend/app.js?v=12"></script>
+<!-- ============================================================
+     GRAD-CAM EXPLAINABILITY SCREEN
+     ============================================================ -->
+
+<section id="gradcamScreen" class="screen">
+
+    <div class="section-header">
+        <h1>Grad-CAM Explainability</h1>
+        <p>
+            Visual explanation of the image regions
+            that contributed to the AI model's prediction.
+        </p>
+    </div>
+
+    <div class="info-card">
+
+        <label for="gradcamReportSelect">
+            Select Analysis Report
+        </label>
+
+        <select
+            id="gradcamReportSelect"
+            style="width:100%; padding:12px; margin-top:8px;">
+        </select>
+
+    </div>
+
+    <div id="gradcamResultArea">
+
+        <p>
+            Select a report to view its Grad-CAM explanation.
+        </p>
+
+    </div>
+
+    <button
+        type="button"
+        onclick="showScreen('doctorScreen')">
+        ← Back to Doctor Portal
+    </button>
+
+</section>
+<!-- ============================================================
+     CONSULTATION SCREEN
+     ============================================================ -->
+
+<section id="consultationScreen" class="screen">
+
+    <div class="section-header">
+
+        <h1>
+            Doctor Consultation
+        </h1>
+
+        <p>
+            Review patient requests and communicate
+            with connected patients.
+        </p>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <h2>
+            Patient Requests
+        </h2>
+
+        <p id="consultationStatus">
+            Loading consultation requests...
+        </p>
+
+    </div>
+
+
+    <div id="consultationList">
+
+        <!-- Consultation requests will appear here -->
+
+    </div>
+
+
+    <button
+        type="button"
+        onclick="showScreen('doctorScreen')">
+
+        ← Back to Doctor Portal
+
+    </button>
+
+</section>
+<!-- ============================================================
+     ACTIVE CONSULTATION SCREEN
+     ============================================================ -->
+
+<section id="activeConsultationScreen" class="screen">
+
+    <div class="section-header">
+
+        <h1>
+            Patient Consultation
+        </h1>
+
+        <p id="activeConsultationPatient">
+            Consultation
+        </p>
+
+    </div>
+
+
+    <div
+        id="consultationMessages"
+        class="info-card"
+        style="
+            min-height: 300px;
+            max-height: 450px;
+            overflow-y: auto;
+        "
+    >
+
+        <p>
+            Loading messages...
+        </p>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <label for="consultationMessage">
+            Message
+        </label>
+
+        <textarea
+            id="consultationMessage"
+            rows="4"
+            placeholder="Type your message to the patient..."
+            style="width:100%; margin-top:8px;"
+        ></textarea>
+
+
+        <button
+            type="button"
+            onclick="sendConsultationMessage()">
+
+            Send Message
+
+        </button>
+
+    </div>
+
+
+    <button
+        type="button"
+        onclick="openConsultation()">
+
+        ← Back to Consultations
+
+    </button>
+
+</section>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+PAD-UFES-20 BINARY PRELIMINARY RISK MODEL
+======================================================================
+
+Risk label definition:
+0 = Lower-risk / less concerning
+1 = Higher-risk / concerning
+
+Project-specific grouping:
+Higher-risk / concerning: MEL, BCC, SCC, ACK
+Lower-risk / less concerning: NEV, SEK
+
+Model architecture:
+EfficientNetB0 + GlobalAveragePooling2D + Dropout + Dense(2)
+
+Model: "PAD_UFES20_Risk_Model"
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┓
+┃                  ┃ Output      ┃  Param ┃
+┃ Layer (type)     ┃ Shape       ┃      # ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━┩
+│ image            │ (None, 224, │      0 │
+│ (InputLayer)     │ 224, 3)     │        │
+├──────────────────┼─────────────┼────────┤
+│ risk_augmentati… │ (None, 224, │      0 │
+│ (Sequential)     │ 224, 3)     │        │
+├──────────────────┼─────────────┼────────┤
+│ efficientnetb0   │ (None, 7,   │ 4,049… │
+│ (Functional)     │ 7, 1280)    │        │
+├──────────────────┼─────────────┼────────┤
+│ global_average_… │ (None,      │      0 │
+│ (GlobalAverageP… │ 1280)       │        │
+├──────────────────┼─────────────┼────────┤
+│ dropout          │ (None,      │      0 │
+│ (Dropout)        │ 1280)       │        │
+├──────────────────┼─────────────┼────────┤
+│ risk_output      │ (None, 2)   │  2,562 │
+│ (Dense)          │             │        │
+└──────────────────┴─────────────┴────────┘
+ Total params: 4,052,133 (15.46 MB)
+ Trainable params: 2,562 (10.01 KB)
+ Non-trainable params: 4,049,571 (15.45 MB)

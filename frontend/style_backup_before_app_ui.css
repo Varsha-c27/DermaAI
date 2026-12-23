@@ -1,0 +1,1104 @@
+/* =========================================================
+   DERMAAI - COMPLETE APP UI
+   Clean stylesheet for the existing index.html
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f3f7f6;
+    --bg-light: #f8fbfa;
+
+    --primary: #356b73;
+    --primary-dark: #28545b;
+    --primary-light: #e1eeee;
+
+    --cream: #f5eadc;
+    --wheat: #e6ceb0;
+
+    --white: #ffffff;
+
+    --text: #26383b;
+    --text-light: #6d7d80;
+
+    --border: #dce7e5;
+
+    --success: #648b73;
+    --warning: #b28a55;
+    --danger: #a96565;
+
+    --radius: 20px;
+
+    --shadow:
+        0 8px 28px rgba(40, 70, 75, 0.08);
+
+    --shadow-hover:
+        0 14px 38px rgba(40, 70, 75, 0.14);
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(230, 206, 176, 0.28),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 100% 20%,
+            rgba(53, 107, 115, 0.10),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #f9fbfa 0%,
+            #f3f7f6 50%,
+            #eaf1f0 100%
+        );
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   SCREEN SYSTEM
+   ========================================================= */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 22px 90px;
+}
+
+.screen.active {
+    display: block;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 750;
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+p {
+    color: var(--text-light);
+}
+
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.section-header {
+    width: min(1100px, 100%);
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.section-header h1 {
+    color: var(--primary-dark);
+}
+
+.section-header p {
+    max-width: 700px;
+    margin: 8px auto 0;
+}
+
+
+/* =========================================================
+   GENERAL CARDS
+   ========================================================= */
+
+.info-card,
+.result-card,
+.report-card,
+.feature-card,
+.upload-card,
+.camera-card,
+.preview-card,
+.doctor-request-card {
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
+
+.feature-card,
+.result-card,
+.report-card {
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.feature-card:hover,
+.result-card:hover,
+.report-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-hover);
+
+    border-color: rgba(53, 107, 115, 0.20);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+    border: none;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border-radius: 13px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    color: var(--primary-dark);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--cream),
+            var(--wheat)
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(40, 70, 75, 0.07);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 22px rgba(40, 70, 75, 0.12);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================================
+   PRIMARY BUTTONS
+   ========================================================= */
+
+.primary-button,
+.primary-btn,
+.analyze-button,
+.start-button,
+.login-button,
+.submit-button {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    box-shadow:
+        0 7px 18px rgba(53, 107, 115, 0.18);
+}
+
+
+/* =========================================================
+   SECONDARY BUTTONS
+   ========================================================= */
+
+.secondary-button,
+.secondary-btn {
+    color: var(--primary-dark);
+
+    background: var(--primary-light);
+
+    border: 1px solid var(--border);
+}
+
+
+/* =========================================================
+   DANGER BUTTONS
+   ========================================================= */
+
+.delete-button,
+.reject-button,
+.danger-button {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b97878,
+            #965e5e
+        );
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    color: var(--text);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(53, 107, 115, 0.10);
+}
+
+textarea {
+    resize: vertical;
+}
+
+label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   WELCOME / LOGIN SCREEN
+   ========================================================= */
+
+#welcomeScreen {
+    min-height: 100vh;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px 20px;
+}
+
+#welcomeScreen.active {
+    display: flex;
+}
+
+.welcome-card {
+    width: min(570px, 100%);
+
+    padding: 45px 42px;
+
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 65px
+        rgba(40, 70, 75, 0.11);
+}
+
+.welcome-card h1 {
+    color: var(--primary-dark);
+
+    font-size: 42px;
+
+    font-weight: 750;
+
+    letter-spacing: -1px;
+}
+
+.welcome-card .subtitle {
+    color: var(--primary);
+
+    font-size: 18px;
+}
+
+.welcome-card .description {
+    color: var(--text-light);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   USER / DOCTOR ROLE BUTTONS
+   ========================================================= */
+
+.role-buttons {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.role-button {
+    min-height: 95px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    border:
+        1px solid
+        rgba(53, 107, 115, 0.08);
+
+    background:
+        linear-gradient(
+            135deg,
+            #faf3e9,
+            #eddcc4
+        );
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.role-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-hover);
+}
+
+.role-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 8px;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color: var(--primary);
+
+    font-size: 23px;
+}
+
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.topbar {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    min-height: 70px;
+
+    padding: 12px 5%;
+
+    background:
+        rgba(255, 255, 255, 0.94);
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    box-shadow:
+        0 4px 18px
+        rgba(40, 70, 75, 0.06);
+
+    backdrop-filter: blur(14px);
+}
+
+.topbar h2 {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard {
+    width: min(1100px, 100%);
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   DASHBOARD HERO
+   ========================================================= */
+
+.hero-card {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 34px;
+
+    margin-bottom: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #edf5f4
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 26px;
+
+    box-shadow: var(--shadow);
+}
+
+.hero-card h1 {
+    color: var(--primary-dark);
+}
+
+.hero-card p {
+    color: var(--text-light);
+}
+
+
+/* =========================================================
+   FEATURE GRID
+   ========================================================= */
+
+.feature-grid,
+.doctor-grid,
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+   ========================================================= */
+
+.feature-card {
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 175px;
+
+    padding: 25px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+}
+
+.feature-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 5px;
+    height: 100%;
+
+    background: var(--primary);
+}
+
+.feature-card > span {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 14px;
+
+    border-radius: 17px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 26px;
+}
+
+.feature-card h3 {
+    color: var(--primary-dark);
+}
+
+.feature-card p {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   UPLOAD / CAMERA / PREVIEW
+   ========================================================= */
+
+.upload-card,
+.camera-card,
+.preview-card {
+    padding: 25px;
+
+    margin-bottom: 20px;
+}
+
+.upload-card h2,
+.camera-card h2,
+.preview-card h2 {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================================
+   UPLOAD AREA
+   ========================================================= */
+
+.upload-area,
+.drop-zone {
+    background: #f5f9f8;
+
+    border:
+        2px dashed
+        #bfd1cf;
+
+    border-radius: 18px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.upload-area:hover,
+.drop-zone:hover {
+    background: var(--primary-light);
+
+    border-color: var(--primary);
+}
+
+
+/* =========================================================
+   IMAGE PREVIEW
+   ========================================================= */
+
+.preview-image,
+.camera-preview,
+#imagePreview {
+    max-width: 100%;
+
+    border-radius: 18px;
+
+    border:
+        1px solid
+        var(--border);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   RESULT CARDS
+   ========================================================= */
+
+.result-card {
+    padding: 25px;
+
+    margin-bottom: 20px;
+}
+
+.result-card h2 {
+    color: var(--primary-dark);
+}
+
+.result-card h3 {
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   RESULT VALUES
+   ========================================================= */
+
+.risk-result,
+.risk-value,
+.lesion-result,
+.lesion-value {
+    color: var(--primary-dark);
+
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   PROBABILITY BARS
+   ========================================================= */
+
+.progress-bar,
+.probability-bar {
+    overflow: hidden;
+
+    height: 9px;
+
+    border-radius: 999px;
+
+    background: #e3ecea;
+}
+
+.progress-fill,
+.probability-fill {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            #77a4a8
+        );
+}
+
+
+/* =========================================================
+   GRAD-CAM
+   ========================================================= */
+
+.gradcam-images {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+.gradcam-images > div {
+    padding: 14px;
+
+    background: #f5f9f8;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 18px;
+}
+
+.gradcam-images img {
+    width: 100%;
+
+    display: block;
+
+    border-radius: 14px;
+}
+
+.gradcam-images h3 {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   REPORTS
+   ========================================================= */
+
+.report-card {
+    width: min(900px, 100%);
+
+    padding: 25px;
+
+    margin:
+        0 auto 20px;
+}
+
+.report-card h2 {
+    color: var(--primary-dark);
+}
+
+.report-card h3 {
+    color: var(--primary);
+}
+
+.report-card img {
+    max-width: 100%;
+
+    border-radius: 15px;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   DOCTOR REQUESTS
+   ========================================================= */
+
+.doctor-request-card,
+.request-card {
+    padding: 22px;
+
+    margin-bottom: 16px;
+
+    background: #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.status-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 13px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #f5eadb;
+    color: #876b43;
+}
+
+.status-accepted {
+    background: #e2f0e8;
+    color: #4f765f;
+}
+
+.status-completed {
+    background: #e7eeee;
+    color: #52676a;
+}
+
+.status-rejected {
+    background: #f3dddd;
+    color: #875858;
+}
+
+
+/* =========================================================
+   CONSULTATION
+   ========================================================= */
+
+#consultationScreen .info-card,
+#activeConsultationScreen .info-card {
+    background: #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+#consultationMessages {
+    background: #f4f8f7 !important;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 18px !important;
+}
+
+
+/* =========================================================
+   CHAT MESSAGES
+   ========================================================= */
+
+.chat-message,
+.message-bubble {
+    padding: 11px 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 16px;
+
+    background: var(--primary-light);
+
+    color: var(--text);
+}
+
+
+/* =========================================================
+   DISCLAIMER
+   ========================================================= */
+
+.disclaimer {
+    padding: 16px 18px;
+
+    margin-top: 20px;
+
+    border-radius: 15px;
+
+    background: #faf4e9;
+
+    border:
+        1px solid
+        #eadcc7;
+
+    color: #705e47;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-button {
+    color: var(--primary-dark);
+
+    background: transparent;
+
+    border:
+        1px solid
+        var(--border);
+
+    box-shadow: none;
+}
+
+.back-button:hover {
+    background: var(--primary-light);
+}
+
+
+/* =========================================================
+   EMPTY / LOADING
+   ========================================================= */
+
+.empty-state {
+    padding: 40px 25px;
+
+    text-align: center;
+
+    background: #f7faf9;
+
+    border:
+        1px dashed
+        #cbd9d7;
+
+    border-radius: 20px;
+
+    color: var(--text-light);
+}
+
+.loading {
+    text-align: center;
+
+    color: var(--primary);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .screen {
+        padding:
+            20px 14px 85px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .welcome-card {
+        padding: 30px 20px;
+
+        border-radius: 24px;
+    }
+
+    .welcome-card h1 {
+        font-size: 34px;
+    }
+
+    .role-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid,
+    .doctor-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gradcam-images {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: 145px;
+    }
+
+    button {
+        min-height: 46px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+
+    .dashboard {
+        width: 94%;
+    }
+
+    .feature-grid,
+    .doctor-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}

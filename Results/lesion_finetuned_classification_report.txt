@@ -1,0 +1,39 @@
+EfficientNet-B0 Fine-Tuned Lesion Model
+============================================================
+
+Test Loss: 0.8687
+Test Accuracy: 0.6834
+Test Accuracy: 68.34%
+
+Class Mapping:
+0 = akiec
+1 = bcc
+2 = bkl
+3 = df
+4 = mel
+5 = nv
+6 = vasc
+
+Classification Report:
+              precision    recall  f1-score   support
+
+       akiec     0.5536    0.4921    0.5210        63
+         bcc     0.5970    0.5882    0.5926        68
+         bkl     0.4111    0.6842    0.5136       152
+          df     0.1282    0.7143    0.2174         7
+         mel     0.3549    0.5561    0.4333       187
+          nv     0.9497    0.7199    0.8190       996
+        vasc     0.6452    0.9524    0.7692        21
+
+    accuracy                         0.6834      1494
+   macro avg     0.5199    0.6725    0.5523      1494
+weighted avg     0.7795    0.6834    0.7132      1494
+
+Confusion Matrix:
+[[ 31   6  14   4   8   0   0]
+ [  7  40   6   6   7   2   0]
+ [ 10   5 104   4  17  11   1]
+ [  1   0   0   5   1   0   0]
+ [  7   6  35   9 104  24   2]
+ [  0  10  94  11 156 717   8]
+ [  0   0   0   0   0   1  20]]

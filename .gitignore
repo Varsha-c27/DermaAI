@@ -1,0 +1,46 @@
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Private databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Licensed datasets
+
+# Backups
+backup_*/
+frontend_backup/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+Dataset/PAD_UFES_20/images/imgs_part_1.zip
+Dataset/PAD_UFES_20/images/imgs_part_2.zip
+Dataset/PAD_UFES_20/images/imgs_part_3.zip
+
+Dataset/HAM10000_images_part_1/
+Dataset/HAM10000_images_part_1/
+Dataset/HAM10000_images_part_2/
+
+Dataset/PAD_UFES_20/images.7z
+
+Dataset/PAD_UFES_20/images/
+
+Images/uploads/
+Images/uploads/*
+!Images/uploads/.gitkeep
